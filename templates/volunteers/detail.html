@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="bg-white shadow-md rounded-lg p-6">
+    <div class="flex justify-between items-center mb-6">
+        <h2 class="text-2xl font-bold">Volunteer Details</h2>
+        {% if user.can_manage_volunteers %}
+        <div class="space-x-2">
+            <a href="{% url 'volunteers:edit' volunteer.pk %}" class="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600">Edit</a>
+            <a href="{% url 'volunteers:delete' volunteer.pk %}" class="px-4 py-2 bg-red-500 text-white rounded hover:bg-red-600">Delete</a>
+        </div>
+        {% endif %}
+    </div>
+    
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div>
+            <h3 class="font-bold text-gray-700 mb-2">Personal Information</h3>
+            <p><strong>Name:</strong> {{ volunteer.user.get_full_name }}</p>
+            <p><strong>Email:</strong> {{ volunteer.user.email }}</p>
+            <p><strong>Phone:</strong> {{ volunteer.user.phone|default:"N/A" }}</p>
+            <p><strong>Gender:</strong> {{ volunteer.get_gender_display }}</p>
+            <p><strong>Age:</strong> {{ volunteer.age }}</p>
+            <p><strong>Status:</strong> {% if volunteer.is_active %}<span class="text-green-600">Active</span>{% else %}<span class="text-red-600">Inactive</span>{% endif %}</p>
+        </div>
+        
+        <div>
+            <h3 class="font-bold text-gray-700 mb-2">Additional Information</h3>
+            <p><strong>Date Joined:</strong> {{ volunteer.date_joined|date:"M d, Y" }}</p>
+            <p><strong>Address:</strong> {{ volunteer.address|default:"N/A" }}</p>
+        </div>
+    </div>
+    
+    <div class="mt-6">
+        <h3 class="font-bold text-gray-700 mb-2">Skills</h3>
+        <p class="whitespace-pre-wrap">{{ volunteer.skills }}</p>
+    </div>
+    
+    <div class="mt-6">
+        <h3 class="font-bold text-gray-700 mb-2">Interests</h3>
+        <p class="whitespace-pre-wrap">{{ volunteer.interests }}</p>
+    </div>
+    
+    <div class="mt-6">
+        <h3 class="font-bold text-gray-700 mb-2">Availability</h3>
+        <p class="whitespace-pre-wrap">{{ volunteer.availability }}</p>
+    </div>
+    
+    <div class="mt-6">
+        <a href="{% url 'volunteers:list' %}" class="text-blue-600 hover:underline">← Back to Volunteers</a>
+    </div>
+</div>
+{% endblock %}
